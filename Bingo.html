@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Bingo – Cartela</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+  margin:0;
+  padding:12px;
+  font-family: Arial, sans-serif;
+  background:linear-gradient(#fff8e1,#ffe0b2);
+  text-align:center;
+}
+
+/* TÍTULO */
+h1{
+  margin:6px 0 2px;
+  letter-spacing:6px;
+  font-size:26px;
+}
+
+.sub{
+  font-size:14px;
+  opacity:.75;
+  margin-bottom:8px;
+}
+
+/* CÓDIGO DO JOGO */
+input{
+  font-size:18px;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  width:80%;
+  max-width:300px;
+  margin-bottom:6px;
+  text-align:center;
+}
+
+.info{
+  font-weight:bold;
+  margin-bottom:10px;
+}
+
+/* CARTELA */
+.cartela{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:6px;
+  max-width:360px;
+  margin:0 auto;
+}
+
+.header{
+  background:#ff7043;
+  color:white;
+  padding:10px 0;
+  border-radius:10px;
+  font-weight:bold;
+  font-size:18px;
+}
+
+.celula{
+  background:white;
+  border-radius:14px;
+  height:62px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  font-weight:bold;
+  box-shadow:0 4px 8px rgba(0,0,0,.15);
+  cursor:pointer;
+  transition:.15s;
+}
+
+.celula:active{
+  transform:scale(.95);
+}
+
+.celula.marcado{
+  background:#4caf50;
+  color:white;
+}
+
+.free{
+  background:#ffd54f;
+  color:#5d4037;
+  font-size:14px;
+}
+
+.free.marcado{
+  background:#ffb300;
+  color:white;
+}
+
+/* BOTÃO */
+button{
+  margin-top:18px;
+  width:100%;
+  max-width:360px;
+  font-size:24px;
+  padding:14px;
+  border:none;
+  border-radius:18px;
+  background:#e53935;
+  color:white;
+  font-weight:bold;
+  box-shadow:0 6px 14px rgba(0,0,0,.25);
+}
+
+button:active{
+  transform:scale(.97);
+}
+</style>
+</head>
+
+<body>
+
+<h1>B I N G O</h1>
+<div class="sub">Digite o código do jogo</div>
+
+<input id="codigo" placeholder="Ex: BINGO-4827" oninput="entrar()">
+<div class="info" id="info"></div>
+
+<div class="cartela" id="cartela"></div>
+
+<button onclick="bingo()">🎉 BINGO!</button>
+
+<script>
+/* MOSTRAR CÓDIGO */
+function entrar(){
+  let c = document.getElementById("codigo").value.trim();
+  document.getElementById("info").innerText =
+    c ? "🎱 Jogo: " + c : "";
+}
+
+/* GERAR CARTELA */
+function gerarColuna(min,max){
+  let nums=[];
+  while(nums.length<5){
+    let n = Math.floor(Math.random()*(max-min+1))+min;
+    if(!nums.includes(n)) nums.push(n);
+  }
+  return nums;
+}
+
+let B = gerarColuna(1,15);
+let I = gerarColuna(16,30);
+let N = gerarColuna(31,45);
+let G = gerarColuna(46,60);
+let O = gerarColuna(61,75);
+
+let colunas = [B,I,N,G,O];
+let grid = document.getElementById("cartela");
+
+/* CABEÇALHO */
+["B","I","N","G","O"].forEach(l=>{
+  let d=document.createElement("div");
+  d.className="header";
+  d.innerText=l;
+  grid.appendChild(d);
+});
+
+/* CÉLULAS */
+for(let i=0;i<5;i++){
+  for(let j=0;j<5;j++){
+    let d=document.createElement("div");
+    d.className="celula";
+
+    if(i===2 && j===2){
+      d.innerText="FREE";
+      d.classList.add("free","marcado");
+    }else{
+      d.innerText = colunas[j][i];
+      d.onclick = ()=>d.classList.toggle("marcado");
+    }
+
+    grid.appendChild(d);
+  }
+}
+
+/* BINGO */
+function bingo(){
+  alert("🎉 BINGO!\nAguarde a conferência 😊");
+}
+</script>
+
+</body>
+</html>
